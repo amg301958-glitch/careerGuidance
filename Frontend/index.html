@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Guidance | Choose Your Future</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header and Navigation -->
+    <header class="header">
+        <a href="#home" class="logo">
+            Career<span>Path</span>
+        </a>
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#fields">Study Fields</a>
+            <a href="#quiz">Career Quiz</a>
+            <a href="#auth">Account</a> <!-- Nav link changed to Account -->
+        </nav>
+        <div class="header-buttons">
+            <button id="themeBtn" class="theme-btn" aria-label="Toggle dark mode"> 🌙 </button>
+            <button id="menuBtn" class="menu-btn" aria-label="Toggle navigation"> ☰ </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="tag"> YOUR FUTURE STARTS HERE </span>
+                <h1> Choose the Right Path for Your <span>Future</span> </h1>
+                <p> Explore educational fields, discover your interests, and take the first step toward your dream career. </p>
+                <a href="#fields" class="primary-btn"> Explore Fields </a>
+                <a href="#quiz" class="secondary-btn"> Take Career Quiz </a>
+                <div class="hero-image">
+                    <img src="images/image.png" alt="Career Guidance">
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about section" id="about">
+            <div class="about-content">
+                <span class="tag"> ABOUT OUR WEBSITE </span>
+                <h2> Plan Today, Build Tomorrow </h2>
+                <p> CareerPath helps students explore study programs and understand possible future career directions. Research admission requirements and talk to teachers or career counsellors before making your decision. </p>
+                <a href="#fields" class="primary-btn"> Explore Programs </a>
+            </div>
+        </section>
+
+        <!-- Study Fields -->
+        <section class="fields section" id="fields">
+            <div class="section-heading">
+                <span class="tag"> EXPLORE YOUR OPTIONS </span>
+                <h2> Choose Your Study Field </h2>
+                <p> Learn about different intermediate study programs. </p>
+            </div>
+            <div class="cards">
+                <!-- Pre Medical -->
+                <article class="card">
+                    <div class="card-icon"> 🩺 </div>
+                    <h3> Pre-Medical </h3>
+                    <p> Explore healthcare, medicine, biology and life sciences. </p>
+                    <button class="learn-btn" onclick="showInfo('Pre-Medical')"> Learn More → </button>
+                </article>
+                <!-- Pre Engineering -->
+                <article class="card">
+                    <div class="card-icon"> ⚙️ </div>
+                    <h3> Pre-Engineering </h3>
+                    <p> Discover mathematics, physics, engineering and technology. </p>
+                    <button class="learn-btn" onclick="showInfo('Pre-Engineering')"> Learn More → </button>
+                </article>
+                <!-- ICS -->
+                <article class="card">
+                    <div class="card-icon"> 💻 </div>
+                    <h3> ICS </h3>
+                    <p> Learn about programming, computers, software and IT. </p>
+                    <button class="learn-btn" onclick="showInfo('ICS')"> Learn More → </button>
+                </article>
+                <!-- I.Com -->
+                <article class="card">
+                    <div class="card-icon"> 📊 </div>
+                    <h3> I.Com </h3>
+                    <p> Explore accounting, banking, business and finance. </p>
+                    <button class="learn-btn" onclick="showInfo('I.Com')"> Learn More → </button>
+                </article>
+                <!-- FA -->
+                <article class="card">
+                    <div class="card-icon"> 🎨 </div>
+                    <h3> FA </h3>
+                    <p> Discover arts, literature, humanities and social sciences. </p>
+                    <button class="learn-btn" onclick="showInfo('FA')"> Learn More → </button>
+                </article>
+                <!-- DAE -->
+                <article class="card">
+                    <div class="card-icon"> 🔧 </div>
+                    <h3> DAE </h3>
+                    <p> Gain practical technical knowledge and skills. </p>
+                    <button class="learn-btn" onclick="showInfo('DAE')"> Learn More → </button>
+                </article>
+            </div>
+            <div id="fieldInfo" class="field-info"></div>
+        </section>
+
+        <!-- Career Quiz -->
+        <section class="quiz section" id="quiz">
+            <div class="section-heading">
+                <span class="tag"> DISCOVER YOUR INTERESTS </span>
+                <h2> Career Interest Quiz </h2>
+                <p> Which subject or activity do you enjoy the most? </p>
+            </div>
+            <div class="quiz-box">
+                <button onclick="answer('medical')"> 🩺 Biology and Healthcare </button>
+                <button onclick="answer('engineering')"> ⚙️ Mathematics and Engineering </button>
+                <button onclick="answer('computer')"> 💻 Computers and Programming </button> 
+                <button onclick="answer('business')"> 📊 Business and Accounting </button>
+                <button onclick="answer('arts')"> 🎨 Arts and Humanities </button>
+                <div id="quizResult" class="quiz-result" aria-live="polite"> Your result will appear here. </div>
+                <p class="quiz-note"> This quiz is a starting point for exploration, not a definitive career assessment. </p>
+            </div>
+        </section>
+                <!-- AUTH SECTION -->
+        <section class="auth-section section" id="auth">
+            <div class="auth-container" style="display: flex; gap: 30px; justify-content: center; flex-wrap: wrap;">
+            
+                <!---Registration Form--->
+                <div class="register-box" style="flex: 1; min-width: 300px; max-width: 400px;">
+                    <div class="section-heading">
+                        <span class="tag"> NEW USER </span>
+                        <h2> Register </h2>
+                    </div>
+                    
+                    <form id="registerForm" class="register-form">
+                        <div class="input-group">
+                            <label for="regName">Full Name</label>
+                            <input type="text" id="regName" name="name" placeholder="Enter full name" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="regEmail">Email Address</label>
+                            <input type="email" id="regEmail" name="email" placeholder="Enter email" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="regPassword">Password</label>
+                            <input type="password" id="regPassword" name="password" placeholder="Enter password" required>
+                        </div>
+                        
+                        <!-- Status Message display (Green/Red message ke liye) -->
+                        <p id="regMessage" style="margin-top: 10px; font-weight: 500; font-size: 14px; text-align: center;"></p>
+
+                        <button type="submit" class="primary-btn register-btn" style="width: 100%; margin-top: 15px;">Create Account</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <a href="#home" class="logo"> Career<span>Path</span> </a>
+        <p> Helping students explore their future possibilities. </p>
+        <p class="copyright"> © 2026 CareerPath | Created by Ambreena </p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
